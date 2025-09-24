@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* .navbar-bg {
+    @apply bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white
+} */
