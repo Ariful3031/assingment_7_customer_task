@@ -1,9 +1,10 @@
 
-import { Suspense, use } from 'react';
+import { Suspense, use, useState } from 'react';
 import './App.css'
 import Banner from './Component/Banner/Banner'
 import Carts from './Component/Carts/Carts'
 import Navbar from './Component/Navbar/Navbar'
+import { ToastContainer } from 'react-toastify';
 
 
 
@@ -16,10 +17,13 @@ const fetchPromise = fetchAllData();
 
 
 
-function App() {
 
+
+function App() {
   const allData = use(fetchPromise);
-  // console.log(useFetchAllData);
+
+  const [selectedData, setSelectedData] = useState([])
+
 
 
   return (
@@ -29,17 +33,17 @@ function App() {
         <Navbar></Navbar>
       </div>
       {/* boxcount section */}
-      <Banner></Banner>
+      <Banner selectedData={selectedData}></Banner>
       {/* cart section starts */}
       <div className='w-12/13 mx-auto grid md:grid-cols-3 gap-5 mt-20'>
         <Suspense fallback={<h1>loading...</h1>}>
-          <Carts allData={allData}></Carts>
+          <Carts allData={allData} selectedData={selectedData} setSelectedData={setSelectedData}></Carts>
         </Suspense>
       </div>
 
 
 
-
+      <ToastContainer />
     </>
   )
 }
