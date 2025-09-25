@@ -11,3 +11,7 @@
 .footer-color {
     @apply text-[#A1A1AA] mb-4
 }
+
+.footer-icons {
+    @apply flex w-6 h-6 rounded-full items-center justify-center bg-white
+}

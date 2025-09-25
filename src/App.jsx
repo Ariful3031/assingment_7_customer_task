@@ -27,7 +27,7 @@ function App() {
       <Banner selectedData={selectedData} completeData={completeData}></Banner>
 
 
-      <div className='w-12/13 mx-auto grid md:grid-cols-3 gap-5 my-10 md:my-20'>
+      <div className='w-12/13 mx-auto grid md:grid-cols-3 gap-5 md:my-20'>
         <Suspense fallback={<h1>loading...</h1>}>
           <Carts allData={allData} selectedData={selectedData} setSelectedData={setSelectedData} completeData={completeData} setCompleteData={setCompleteData}  ></Carts>
         </Suspense>
