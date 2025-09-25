@@ -4,3 +4,10 @@
 /* .navbar-bg {
     @apply bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white
 } */
+.footer-css {
+    @apply text-2xl font-medium mb-4 text-white
+}
+
+.footer-color {
+    @apply text-[#A1A1AA] mb-4
+}

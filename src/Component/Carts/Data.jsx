@@ -3,6 +3,7 @@ import EllipseImg from '../../assets/Ellipse 22.png'
 import VictorImg from '../../assets/Vector.png'
 
 const Data = ({ data, handleClick }) => {
+
     // console.log(data)
     return (
         <>

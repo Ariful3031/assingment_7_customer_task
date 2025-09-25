@@ -1,35 +1,28 @@
-import React from 'react';
+
 import Data from './Data';
 import TaskStatus from './TaskStatus';
 import { toast } from 'react-toastify';
 import ResolvedTask from './ResolvedTask';
 
 
-// import { FaCheckCircle } from "react-icons/fa";
-
-
 const Carts = ({ allData, selectedData, setSelectedData, completeData, setCompleteData }) => {
 
     const handleComplete = (completeClickData) => {
+        toast.success('Resolved!')
         setCompleteData([...completeData, completeClickData])
-        // const remainingData = selectedData.filter(element => element.id !== completeData.id);
-        // setSelectedData([selectedData, ...remainingData]);
-        removePlayer(completeClickData)
+
+        removeCompleteData(completeClickData)
 
     }
-
-    const removePlayer = (completeClickData) => {
-        const filterData = selectedData.filter(play => play.id !== completeClickData.id)
+    const removeCompleteData = (completeClickData) => {
+        const filterData = selectedData.filter(elem => elem.id !== completeClickData.id)
         setSelectedData(filterData);
 
     }
-
-
     const handleClick = (clickData) => {
         setSelectedData([...selectedData, clickData]);
-        toast('In progress !')
+        toast.success('In progress !')
     }
-
     return (
         <>
             <div className='md:col-span-2'>
@@ -60,12 +53,11 @@ const Carts = ({ allData, selectedData, setSelectedData, completeData, setComple
                     <h1 className='text-[24px] font-semibold text-[#34485A] mb-4'>Resolved Task</h1>
                     <div>
                         {
-                            completeData.map(completeDatum => <ResolvedTask completeDatum={completeDatum}></ResolvedTask>)
+                            completeData.map(completeDatum => <ResolvedTask key={completeDatum.id} completeDatum={completeDatum}></ResolvedTask>)
                         }
 
                     </div>
                 </div>
-
 
             </div>
 

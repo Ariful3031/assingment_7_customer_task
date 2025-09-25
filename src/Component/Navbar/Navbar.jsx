@@ -7,8 +7,8 @@ const Navbar = () => {
                 <div className="navbar-start">
                     <a className="btn btn-ghost text-xl">CS — Ticket System</a>
                 </div>
-                <div className="navbar-center hidden lg:flex navbar-end">
-                    <ul className="menu menu-horizontal px-1">
+                <div className="navbar-center  navbar-end">
+                    <ul className="menu menu-horizontal hidden lg:flex px-1">
                         <li><a>Home</a></li>
                         <li><a>FAQ</a></li>
                         <li><a>Changelog</a></li>
