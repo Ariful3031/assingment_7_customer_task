@@ -22,7 +22,10 @@ const fetchPromise = fetchAllData();
 function App() {
   const allData = use(fetchPromise);
 
-  const [selectedData, setSelectedData] = useState([])
+  const [selectedData, setSelectedData] = useState([]);
+
+  const [completeData, setCompleteData] = useState([])
+  console.log(completeData);
 
 
 
@@ -33,11 +36,11 @@ function App() {
         <Navbar></Navbar>
       </div>
       {/* boxcount section */}
-      <Banner selectedData={selectedData}></Banner>
+      <Banner selectedData={selectedData} completeData={completeData}></Banner>
       {/* cart section starts */}
       <div className='w-12/13 mx-auto grid md:grid-cols-3 gap-5 mt-20'>
         <Suspense fallback={<h1>loading...</h1>}>
-          <Carts allData={allData} selectedData={selectedData} setSelectedData={setSelectedData}></Carts>
+          <Carts allData={allData} selectedData={selectedData} setSelectedData={setSelectedData} completeData={completeData} setCompleteData={setCompleteData}></Carts>
         </Suspense>
       </div>
 

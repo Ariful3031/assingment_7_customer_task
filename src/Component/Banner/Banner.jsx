@@ -1,7 +1,7 @@
 import React from 'react';
 import img from '../../assets/vector1.png'
 
-const Banner = ({ selectedData }) => {
+const Banner = ({ selectedData, completeData }) => {
     return (
         <>
             <div className='w-12/13 mx-auto grid md:grid-cols-2 mt-20 gap-5'>
@@ -15,7 +15,7 @@ const Banner = ({ selectedData }) => {
                     <img className='absolute top-0 left-0' src={img} alt="" />
                     <img className='absolute top-0  right-0 scale-x-[-1]' src={img} alt="" />
                     <h2>Resolved</h2>
-                    <p className='text-[60px] font-bold'>0</p>
+                    <p className='text-[60px] font-bold'>{completeData.length}</p>
                 </div>
             </div>
         </>

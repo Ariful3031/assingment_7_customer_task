@@ -2,18 +2,34 @@ import React from 'react';
 import Data from './Data';
 import TaskStatus from './TaskStatus';
 import { toast } from 'react-toastify';
+import ResolvedTask from './ResolvedTask';
 
 
-const Carts = ({ allData, selectedData, setSelectedData }) => {
+// import { FaCheckCircle } from "react-icons/fa";
+
+
+const Carts = ({ allData, selectedData, setSelectedData, completeData, setCompleteData }) => {
+
+    const handleComplete = (completeClickData) => {
+        setCompleteData([...completeData, completeClickData])
+        // const remainingData = selectedData.filter(element => element.id !== completeData.id);
+        // setSelectedData([selectedData, ...remainingData]);
+        removePlayer(completeClickData)
+
+    }
+
+    const removePlayer = (completeClickData) => {
+        const filterData = selectedData.filter(play => play.id !== completeClickData.id)
+        setSelectedData(filterData);
+
+    }
 
 
     const handleClick = (clickData) => {
         setSelectedData([...selectedData, clickData]);
-        toast("in progrees your data")
-        // console.log(clickData)
+        toast('In progress !')
     }
 
-    console.log(selectedData)
     return (
         <>
             <div className='md:col-span-2'>
@@ -32,19 +48,26 @@ const Carts = ({ allData, selectedData, setSelectedData }) => {
                     <h1 className='text-[24px] font-semibold text-[#34485A] mb-4'>Task Status</h1>
                     <div>
                         {
-                            selectedData.map(selectedDatum => <TaskStatus key={selectedDatum.id} selectedDatum={selectedDatum}></TaskStatus>)
+                            selectedData.map(selectedDatum => <TaskStatus key={selectedDatum.id} selectedDatum={selectedDatum} handleComplete={handleComplete}></TaskStatus>)
                         }
+                    </div>
+
+                </div>
+
+                {/* Resolved status */}
+
+                <div className='bg-white px-6 py-4 rounded-xl mt-7'>
+                    <h1 className='text-[24px] font-semibold text-[#34485A] mb-4'>Resolved Task</h1>
+                    <div>
+                        {
+                            completeData.map(completeDatum => <ResolvedTask completeDatum={completeDatum}></ResolvedTask>)
+                        }
+
                     </div>
                 </div>
 
 
             </div>
-
-
-
-
-
-
 
         </>
     );
