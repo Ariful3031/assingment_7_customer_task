@@ -1,16 +1,27 @@
-# React + Vite
+<!-- ###Answer to the Question : 1 -->
+1. JSX Is a JavaScript XML
+2. JSX দিয়ে আমরা সরাসরি JavaScript কোডের ভেতরে UI লিখতে পারি। এরপর React সেই JSX-কে নিয়ে সাধারণ JavaScript অবজেক্টে কনভার্ট করে, আর ব্রাউজারে সেটা রেন্ডার করে।
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<!-- ###Answer to the Question : 2 -->
+1. Props হলো read-only data → এগুলো parent component থেকে child component এ পাঠানো হয়।
+2. State হলো local data storage → যেটা component-এর ভেতরে ম্যানেজ করা হয়।
 
-Currently, two official plugins are available:
+<!-- ###Answer to the Question : 3 -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. useState হলো React-এর special function, যেটা দিয়ে আমরা functional component-এর ভেতরে ডেটা রাখতে পারি।
 
-## React Compiler
+<!-- ###Answer to the Question : 4 -->
+1. Lift State Up =>  state টাকে parent component-এ রাখে, তারপর props এর মাধ্যমে child component-গুলোতে পাঠানো । 
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Context API => যদি অনেক nested component থাকে, তাহলে Context ব্যবহার করে state globally share করা যায়, props drilling এড়ানো যায়।
 
-## Expanding the ESLint configuration
+3. State Management Libraries => বড় অ্যাপের জন্য Redux, Zustand, Recoil ইত্যাদি লাইব্রেরি ব্যবহার করা হয়।
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+<!-- ###Answer to the Question : 5 -->
+
+1. camelCase ব্যবহার করতে হয়
+
+* HTML: onclick
+* React: onClick
+
+2. ফাংশন দিতে হয়, string দেওয়া যায় না ।

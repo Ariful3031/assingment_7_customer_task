@@ -86,7 +86,7 @@
         "description": "Users requested a dark mode, but toggle is not visible in settings.",
         "customer": "Pixel Studio",
         "priority": "low",
-        "status": "planned",
+        "status": "open",
         "createdAt": "2025-09-06"
     },
     {
@@ -122,7 +122,7 @@
         "description": "Large product images slow down page load times.",
         "customer": "Artify",
         "priority": "medium",
-        "status": "planned",
+        "status": "in-progress",
         "createdAt": "2025-09-02"
     },
     {
@@ -131,7 +131,7 @@
         "description": "Feature request: Add 2FA for user accounts for better security.",
         "customer": "SecureBank",
         "priority": "high",
-        "status": "planned",
+        "status": "open",
         "createdAt": "2025-09-01"
     }
 ]
