@@ -1,11 +1,11 @@
 
-import { Suspense, use, useState } from 'react';
+import { Suspense, useState } from 'react';
 import './App.css'
 import Banner from './Component/Banner/Banner'
 import Carts from './Component/Carts/Carts'
 import Navbar from './Component/Navbar/Navbar'
 import { ToastContainer } from 'react-toastify';
-import Footer from './Component/footer/Footer';
+import Footer from './Component/Footer/Footer';
 
 const fetchAllData = async () => {
   const result = await fetch("/LocalData.json");
@@ -13,10 +13,12 @@ const fetchAllData = async () => {
 };
 const fetchPromise = fetchAllData();
 function App() {
-  const allData = use(fetchPromise);
+
 
   const [selectedData, setSelectedData] = useState([]);
-  const [completeData, setCompleteData] = useState([])
+  const [completeData, setCompleteData] = useState([]);
+  const [allTickets, setAllTickets] = useState([]);
+  console.log(allTickets)
   return (
     <>
 
@@ -28,9 +30,8 @@ function App() {
 
 
       <div className='w-12/13 mx-auto grid md:grid-cols-3 gap-5 md:my-20'>
-        <Suspense fallback={<h1>loading...</h1>}>
-          <Carts allData={allData} selectedData={selectedData} setSelectedData={setSelectedData} completeData={completeData} setCompleteData={setCompleteData}  ></Carts>
-        </Suspense>
+        <Carts selectedData={selectedData} setSelectedData={setSelectedData} completeData={completeData} setCompleteData={setCompleteData}
+          allTickets={allTickets} setAllTickets={setAllTickets} fetchPromise={fetchPromise} ></Carts>
       </div>
 
       <div className='bg-black'>
