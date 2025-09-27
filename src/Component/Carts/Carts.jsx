@@ -13,8 +13,6 @@ const Carts = ({ selectedData, setSelectedData, completeData, setCompleteData, f
         setAllTickets(allData)
     }, []);
 
-    // setAllTickets(allData);
-    // console.log(allTickets)
 
     const handleComplete = (completeClickData) => {
         toast.success('Resolved!')
@@ -47,7 +45,7 @@ const Carts = ({ selectedData, setSelectedData, completeData, setCompleteData, f
         toast.success('In progress !')
         // console.log(clickData)
     }
-    console.log(selectedData)
+
     return (
         <>
             <div className='md:col-span-2'>

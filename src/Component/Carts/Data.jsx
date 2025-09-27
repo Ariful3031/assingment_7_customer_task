@@ -4,8 +4,7 @@ import VictorImg from '../../assets/Vector.png'
 import { TbPercentage100 } from "react-icons/tb";
 
 const Data = ({ data, handleClick }) => {
-    // setAllTickets([...allTickets, data]);
-    // console.log(allTickets)
+
     return (
         <>
             <div onClick={() => handleClick(data)} className='bg-white p-4 rounded-lg'>

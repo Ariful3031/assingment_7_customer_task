@@ -18,7 +18,6 @@ function App() {
   const [selectedData, setSelectedData] = useState([]);
   const [completeData, setCompleteData] = useState([]);
   const [allTickets, setAllTickets] = useState([]);
-  console.log(allTickets)
   return (
     <>
 
