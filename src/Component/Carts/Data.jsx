@@ -1,7 +1,7 @@
 import React from 'react';
 import EllipseImg from '../../assets/Ellipse 22.png'
 import VictorImg from '../../assets/Vector.png'
-import { TbPercentage100 } from "react-icons/tb";
+import { TbPercentage100 } from "react-icons/tb"
 
 const Data = ({ data, handleClick }) => {
 
